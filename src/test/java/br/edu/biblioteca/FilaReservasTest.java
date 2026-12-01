@@ -31,4 +31,15 @@ class FilaReservasTest {
         assertEquals(0, fila.tamanho());
         assertEquals(Optional.empty(), fila.proximo());
     }
+
+    @Test
+    @DisplayName("R3: professor fica à frente de todos os alunos")
+    void professorFicaAFrenteDeAlunos() {
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("Ana", TipoUsuario.ALUNO);
+        fila.reservar("Prof. Carlos", TipoUsuario.PROFESSOR);
+
+        assertEquals(Optional.of("Prof. Carlos"), fila.proximo());
+        assertEquals(Optional.of("Ana"), fila.proximo());
+    }
 }
