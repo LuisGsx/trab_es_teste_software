@@ -15,14 +15,18 @@ public class FilaReservas {
     public void reservar(String usuario, TipoUsuario tipo) {
         Reserva reserva = new Reserva(usuario, tipo);
         if (tipo == TipoUsuario.PROFESSOR) {
-            int pos = 0;
-            while (pos < fila.size() && fila.get(pos).tipo() == TipoUsuario.PROFESSOR) {
-                pos++;
-            }
-            fila.add(pos, reserva);
+            fila.add(indiceInsercaoProfessor(), reserva);
         } else {
             fila.add(reserva);
         }
+    }
+
+    private int indiceInsercaoProfessor() {
+        int pos = 0;
+        while (pos < fila.size() && fila.get(pos).tipo() == TipoUsuario.PROFESSOR) {
+            pos++;
+        }
+        return pos;
     }
 
     public int tamanho() {
