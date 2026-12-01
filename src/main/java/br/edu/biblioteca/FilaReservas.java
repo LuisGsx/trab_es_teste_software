@@ -2,6 +2,7 @@ package br.edu.biblioteca;
 
 import java.util.Optional;
 
+/** Fila de reservas de exemplares com prioridade para professores. */
 public class FilaReservas {
 
     public void reservar(String usuario, TipoUsuario tipo) {
