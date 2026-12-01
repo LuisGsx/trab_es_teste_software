@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class FilaReservasTest {
 
@@ -54,5 +55,15 @@ class FilaReservasTest {
         assertEquals(Optional.of("Prof. Carlos"), fila.proximo());
         assertEquals(Optional.of("Prof. Diana"), fila.proximo());
         assertEquals(Optional.of("Ana"), fila.proximo());
+    }
+
+    @Test
+    @DisplayName("R4: visitantes não podem reservar e lançam IllegalStateException")
+    void visitanteNaoPodeReservar() {
+        FilaReservas fila = new FilaReservas();
+
+        assertThrows(IllegalStateException.class,
+                () -> fila.reservar("Visitante", TipoUsuario.VISITANTE));
+        assertEquals(0, fila.tamanho());
     }
 }
