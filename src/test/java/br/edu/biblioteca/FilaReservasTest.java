@@ -42,4 +42,17 @@ class FilaReservasTest {
         assertEquals(Optional.of("Prof. Carlos"), fila.proximo());
         assertEquals(Optional.of("Ana"), fila.proximo());
     }
+
+    @Test
+    @DisplayName("R3: entre professores vale a ordem de chegada")
+    void professoresEmOrdemDeChegada() {
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("Ana", TipoUsuario.ALUNO);
+        fila.reservar("Prof. Carlos", TipoUsuario.PROFESSOR);
+        fila.reservar("Prof. Diana", TipoUsuario.PROFESSOR);
+
+        assertEquals(Optional.of("Prof. Carlos"), fila.proximo());
+        assertEquals(Optional.of("Prof. Diana"), fila.proximo());
+        assertEquals(Optional.of("Ana"), fila.proximo());
+    }
 }
