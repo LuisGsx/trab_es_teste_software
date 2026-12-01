@@ -13,7 +13,11 @@ public class FilaReservas {
     private final List<Reserva> fila = new LinkedList<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
-        fila.add(new Reserva(usuario, tipo));
+        if (tipo == TipoUsuario.PROFESSOR) {
+            fila.add(0, new Reserva(usuario, tipo));
+        } else {
+            fila.add(new Reserva(usuario, tipo));
+        }
     }
 
     public int tamanho() {
