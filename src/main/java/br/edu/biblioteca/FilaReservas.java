@@ -13,6 +13,9 @@ public class FilaReservas {
     private final List<Reserva> fila = new LinkedList<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
+        if (tipo == TipoUsuario.VISITANTE) {
+            throw new IllegalStateException("visitantes não podem reservar");
+        }
         Reserva reserva = new Reserva(usuario, tipo);
         if (tipo == TipoUsuario.PROFESSOR) {
             fila.add(indiceInsercaoProfessor(), reserva);
