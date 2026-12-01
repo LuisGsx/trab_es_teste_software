@@ -1,16 +1,19 @@
 package br.edu.biblioteca;
 
-import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 
 /** Fila de reservas de exemplares com prioridade para professores. */
 public class FilaReservas {
 
-    private final List<String> fila = new ArrayList<>();
+    private record Reserva(String usuario, TipoUsuario tipo) {
+    }
+
+    private final List<Reserva> fila = new LinkedList<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
-        fila.add(usuario);
+        fila.add(new Reserva(usuario, tipo));
     }
 
     public int tamanho() {
@@ -29,6 +32,6 @@ public class FilaReservas {
         if (fila.isEmpty()) {
             return Optional.empty();
         }
-        return Optional.of(fila.remove(0));
+        return Optional.of(fila.remove(0).usuario());
     }
 }
