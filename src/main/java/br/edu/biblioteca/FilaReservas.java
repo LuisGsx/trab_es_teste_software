@@ -15,7 +15,11 @@ public class FilaReservas {
     public void reservar(String usuario, TipoUsuario tipo) {
         Reserva reserva = new Reserva(usuario, tipo);
         if (tipo == TipoUsuario.PROFESSOR) {
-            fila.add(0, reserva);
+            int pos = 0;
+            while (pos < fila.size() && fila.get(pos).tipo() == TipoUsuario.PROFESSOR) {
+                pos++;
+            }
+            fila.add(pos, reserva);
         } else {
             fila.add(reserva);
         }
