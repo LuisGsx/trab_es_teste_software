@@ -2,6 +2,9 @@ package br.edu.biblioteca;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.Optional;
 
@@ -127,5 +130,27 @@ class FilaReservasTest {
 
         assertEquals(1, fila.posicao("Ana"));
         assertEquals(2, fila.posicao("Bruno"));
+    }
+
+    @ParameterizedTest(name = "usuário [{0}] lança IllegalArgumentException")
+    @NullAndEmptySource
+    @ValueSource(strings = {"   "})
+    @DisplayName("R8: reservar com usuário nulo ou em branco lança IllegalArgumentException")
+    void reservarComUsuarioNuloOuEmBrancoLancaExcecao(String usuario) {
+        FilaReservas fila = new FilaReservas();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> fila.reservar(usuario, TipoUsuario.ALUNO));
+        assertEquals(0, fila.tamanho());
+    }
+
+    @Test
+    @DisplayName("R8: reservar com tipo nulo lança IllegalArgumentException")
+    void reservarComTipoNuloLancaExcecao() {
+        FilaReservas fila = new FilaReservas();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> fila.reservar("Ana", null));
+        assertEquals(0, fila.tamanho());
     }
 }
