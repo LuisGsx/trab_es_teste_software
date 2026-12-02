@@ -11,6 +11,7 @@ public class FilaReservas {
     }
 
     private final List<Reserva> fila = new LinkedList<>();
+    private static final int CAPACIDADE_MAXIMA = 5;
 
     public void reservar(String usuario, TipoUsuario tipo) {
         if (tipo == TipoUsuario.VISITANTE) {
@@ -18,6 +19,9 @@ public class FilaReservas {
         }
         if (jaEstaNaFila(usuario)) {
             throw new IllegalStateException("usuário já está na fila");
+        }
+        if (fila.size() >= CAPACIDADE_MAXIMA) {
+            throw new IllegalStateException("fila cheia");
         }
         Reserva reserva = new Reserva(usuario, tipo);
         if (tipo == TipoUsuario.PROFESSOR) {
