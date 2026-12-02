@@ -117,4 +117,15 @@ class FilaReservasTest {
         assertFalse(fila.cancelar("Zé"));
         assertEquals(1, fila.tamanho());
     }
+
+    @Test
+    @DisplayName("R8: posicao(usuario) devolve a posição na fila, a partir de 1")
+    void posicaoComecaEmUm() {
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("Ana", TipoUsuario.ALUNO);
+        fila.reservar("Bruno", TipoUsuario.ALUNO);
+
+        assertEquals(1, fila.posicao("Ana"));
+        assertEquals(2, fila.posicao("Bruno"));
+    }
 }
