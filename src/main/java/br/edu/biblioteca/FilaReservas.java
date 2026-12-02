@@ -14,6 +14,12 @@ public class FilaReservas {
     private static final int CAPACIDADE_MAXIMA = 5;
 
     public void reservar(String usuario, TipoUsuario tipo) {
+        if (usuario == null || usuario.isBlank()) {
+            throw new IllegalArgumentException("usuário obrigatório");
+        }
+        if (tipo == null) {
+            throw new IllegalArgumentException("tipo de usuário obrigatório");
+        }
         if (tipo == TipoUsuario.VISITANTE) {
             throw new IllegalStateException("visitantes não podem reservar");
         }
