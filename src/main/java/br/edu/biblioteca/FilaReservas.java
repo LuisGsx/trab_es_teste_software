@@ -54,6 +54,9 @@ public class FilaReservas {
     }
 
     public int posicao(String usuario) {
+        if (usuario == null || usuario.isBlank()) {
+            throw new IllegalArgumentException("usuário obrigatório");
+        }
         for (int i = 0; i < fila.size(); i++) {
             if (fila.get(i).usuario().equals(usuario)) {
                 return i + 1;
