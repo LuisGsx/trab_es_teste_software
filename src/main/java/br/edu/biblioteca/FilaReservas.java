@@ -16,6 +16,9 @@ public class FilaReservas {
         if (tipo == TipoUsuario.VISITANTE) {
             throw new IllegalStateException("visitantes não podem reservar");
         }
+        if (jaEstaNaFila(usuario)) {
+            throw new IllegalStateException("usuário já está na fila");
+        }
         Reserva reserva = new Reserva(usuario, tipo);
         if (tipo == TipoUsuario.PROFESSOR) {
             fila.add(indiceInsercaoProfessor(), reserva);
@@ -30,6 +33,10 @@ public class FilaReservas {
             pos++;
         }
         return pos;
+    }
+
+    private boolean jaEstaNaFila(String usuario) {
+        return fila.stream().anyMatch(r -> r.usuario().equals(usuario));
     }
 
     public int tamanho() {
