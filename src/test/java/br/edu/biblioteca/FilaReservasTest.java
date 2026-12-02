@@ -7,6 +7,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class FilaReservasTest {
 
@@ -92,5 +93,17 @@ class FilaReservasTest {
         assertThrows(IllegalStateException.class,
                 () -> fila.reservar("Prof. Eva", TipoUsuario.PROFESSOR));
         assertEquals(5, fila.tamanho());
+    }
+
+    @Test
+    @DisplayName("R7: cancelar(usuario) remove o usuário da fila e devolve true")
+    void cancelarRemoveUsuarioEDevolveTrue() {
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("Ana", TipoUsuario.ALUNO);
+        fila.reservar("Bruno", TipoUsuario.ALUNO);
+
+        assertTrue(fila.cancelar("Ana"));
+        assertEquals(1, fila.tamanho());
+        assertEquals(Optional.of("Bruno"), fila.proximo());
     }
 }
