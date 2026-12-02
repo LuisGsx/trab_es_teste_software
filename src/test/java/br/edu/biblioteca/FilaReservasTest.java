@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -105,5 +106,15 @@ class FilaReservasTest {
         assertTrue(fila.cancelar("Ana"));
         assertEquals(1, fila.tamanho());
         assertEquals(Optional.of("Bruno"), fila.proximo());
+    }
+
+    @Test
+    @DisplayName("R7: cancelar(usuario) devolve false se o usuário não estava na fila")
+    void cancelarUsuarioAusenteDevolveFalse() {
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("Ana", TipoUsuario.ALUNO);
+
+        assertFalse(fila.cancelar("Zé"));
+        assertEquals(1, fila.tamanho());
     }
 }
