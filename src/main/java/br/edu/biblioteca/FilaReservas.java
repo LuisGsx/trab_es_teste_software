@@ -66,6 +66,9 @@ public class FilaReservas {
     }
 
     public boolean cancelar(String usuario) {
+        if (usuario == null || usuario.isBlank()) {
+            throw new IllegalArgumentException("usuário obrigatório");
+        }
         return fila.removeIf(r -> r.usuario().equals(usuario));
     }
 
