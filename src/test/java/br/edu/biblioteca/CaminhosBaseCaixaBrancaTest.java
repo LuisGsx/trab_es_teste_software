@@ -38,7 +38,7 @@ class CaminhosBaseCaixaBrancaTest {
         assertEquals(1400, regras.multaCentavos(TipoUsuario.ALUNO, 12));
     }
 
-    // --- podeRenovar (V(G) = 6 no grafo com curto-circuito de &&; P+1 = 3) ---
+    // --- podeRenovar (V(G) = 3; os && da L85 não contam como predicados) ---
 
     @Test
     @DisplayName("podeRenovar - Caminho 1: renovacoesFeitas negativo lança exceção")

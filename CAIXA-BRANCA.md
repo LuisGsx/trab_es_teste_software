@@ -69,48 +69,36 @@ flowchart TD
 
 ### 2.2 `podeRenovar(TipoUsuario tipo, int renovacoesFeitas, boolean possuiReserva, boolean emAtraso)` (linhas 78–86)
 
-No grafo abaixo, os desvios de curto-circuito dos operadores `&&` na linha 85 (`renovacoesFeitas < maximo && !possuiReserva && !emAtraso`) estão expandidos para refletir o fluxo real de execução (com nó virtual de saída `N12` unificando os retornos/exceção):
+Pela convenção da disciplina, só `if`, `for`, `while`, `case` e o operador ternário são nós predicados. Os `&&` da L85 (`renovacoesFeitas < maximo && !possuiReserva && !emAtraso`) ficam dentro de **um único nó** de retorno, assim como a chamada `exigirTipo(tipo)`. Com `N8` como nó de saída único, que reúne o `throw` e o `return`, o grafo fica assim:
 
 ```mermaid
 flowchart TD
     N1["N1 (L80): exigirTipo(tipo);"] --> N2{"N2 (L81): if (renovacoesFeitas < 0)"}
     N2 -- V --> N3["N3 (L82): throw IllegalArgumentException"]
-    N3 --> N12(["N12: Fim"])
-    N2 -- F --> N4{"N4 (L84): tipo == PROFESSOR ?"}
+    N3 --> N8(["N8: Fim"])
+    N2 -- F --> N4{"N4 (L84): tipo == PROFESSOR ? 4 : 2"}
     N4 -- V --> N5["N5 (L84): maximo = 4"]
     N4 -- F --> N6["N6 (L84): maximo = 2"]
-    N5 --> N7{"N7 (L85a): renovacoesFeitas < maximo"}
+    N5 --> N7["N7 (L85): return renovacoesFeitas < maximo && !possuiReserva && !emAtraso;"]
     N6 --> N7
-    N7 -- V --> N8{"N8 (L85b): !possuiReserva"}
-    N7 -- F --> N11["N11 (L85): return false"]
-    N8 -- V --> N9{"N9 (L85c): !emAtraso"}
-    N8 -- F --> N11
-    N9 -- V --> N10["N10 (L85): return true"]
-    N9 -- F --> N11
-    N10 --> N12
-    N11 --> N12
+    N7 --> N8
 ```
 
 **Cálculo de $V(G)$:**
-- **Arestas - Nós + 2:** $E = 16$, $N = 12$ $\Rightarrow V(G) = 16 - 12 + 2 = \mathbf{6}$.
-- **Regiões:** 5 regiões internas fechadas (`N4-N5-N6-N7`, `N7-N8-N11`, `N8-N9-N11`, `N9-N10-N11-N12`, `N2-N3-N12-...`) + 1 região externa = $\mathbf{6}$.
-- **Predicados + 1:** 2 predicados pela convenção (`if` na L81 e operador ternário `?:` na L84; os dois `&&` na L85 e a chamada `exigirTipo(tipo)` na L80 não contam) $\Rightarrow V(G) = 2 + 1 = \mathbf{3}$.
+- **Arestas - Nós + 2:** $E = 9$, $N = 8$ $\Rightarrow V(G) = 9 - 8 + 2 = \mathbf{3}$.
+- **Regiões:** 2 regiões internas fechadas (`N4-N5-N6-N7`, do ternário, e `N2-N3-N8-N7-...-N4`, do `if`) + 1 região externa = $\mathbf{3}$.
+- **Predicados + 1:** 2 predicados (`if` na L81 e operador ternário `?:` na L84; os dois `&&` da L85 e a chamada `exigirTipo(tipo)` na L80 não contam) $\Rightarrow V(G) = 2 + 1 = \mathbf{3}$.
+- **Conclusão:** As três fórmulas coincidem em **$V(G) = 3$**.
 
-**Explicação explícita da divergência:**
-- Há divergência entre $E - N + 2 = 6$ (e Regiões $= 6$) e $P + 1 = 3$.
-- O motivo é que a linha 85 contém **dois operadores `&&`** (`renovacoesFeitas < maximo && !possuiReserva && !emAtraso`). Em Java, cada `&&` gera avaliação em curto-circuito com um desvio condicional próprio no fluxo de controle (3 nós de decisão na L85: `N7`, `N8`, `N9`), acrescentando 3 decisões ao grafo (`E - N + 2` e regiões sobem em +3). Como a convenção da disciplina **não conta `&&` nem `||` como nós predicados**, `P + 1` permanece `3`.
-- Para o conjunto-base abaixo, adotamos os **6 caminhos independentes** do grafo completo, pois isso garante a cobertura de todos os desvios reais do método (incluindo os curtos-circuitos de `&&`).
-
-**Conjunto-base (6 caminhos independentes):**
+**Conjunto-base (3 caminhos independentes):**
 
 | Caminho | Sequência de Nós | Entrada de Teste | Teste Correspondente (`CaminhosBaseCaixaBrancaTest`) |
 |---|---|---|---|
-| C1 | `N1 → N2(V) → N3 → N12` | `ALUNO, -1, false, false` | `podeRenovar_caminho1_renovacoesNegativas` |
-| C2 | `N1 → N2(F) → N4(V) → N5 → N7(V) → N8(V) → N9(V) → N10 → N12` | `PROFESSOR, 2, false, false` | `podeRenovar_caminho2_professorPermitido` |
-| C3 | `N1 → N2(F) → N4(F) → N6 → N7(F) → N11 → N12` | `ALUNO, 2, false, false` | `podeRenovar_caminho3_alunoLimiteAtingido` |
-| C4 | `N1 → N2(F) → N4(F) → N6 → N7(V) → N8(F) → N11 → N12` | `ALUNO, 0, true, false` | `podeRenovar_caminho4_comReserva` |
-| C5 | `N1 → N2(F) → N4(F) → N6 → N7(V) → N8(V) → N9(F) → N11 → N12` | `ALUNO, 0, false, true` | `podeRenovar_caminho5_emAtraso` |
-| C6 | `N1 → N2(F) → N4(F) → N6 → N7(V) → N8(V) → N9(V) → N10 → N12` | `ALUNO, 0, false, false` | `podeRenovar_caminho6_alunoPermitido` |
+| C1 | `N1 → N2(V) → N3 → N8` | `ALUNO, -1, false, false` | `podeRenovar_caminho1_renovacoesNegativas` |
+| C2 | `N1 → N2(F) → N4(V) → N5 → N7 → N8` | `PROFESSOR, 2, false, false` | `podeRenovar_caminho2_professorPermitido` |
+| C3 | `N1 → N2(F) → N4(F) → N6 → N7 → N8` | `ALUNO, 0, false, false` | `podeRenovar_caminho6_alunoPermitido` |
+
+**Testes complementares.** Os três testes `podeRenovar_caminho3_alunoLimiteAtingido`, `podeRenovar_caminho4_comReserva` e `podeRenovar_caminho5_emAtraso` percorrem o mesmo caminho do grafo que C3 (`N1 → N2(F) → N4(F) → N6 → N7 → N8`). A diferença está no valor da expressão do `return` em `N7`: cada um falha em uma das três condições do `&&` (limite de renovações, reserva e atraso). Eles não aumentam o conjunto-base, que tem 3 caminhos, mas exercitam cada condição do `&&` e garantem a cobertura de ramos da L85.
 
 ---
 
