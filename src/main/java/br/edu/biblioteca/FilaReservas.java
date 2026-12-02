@@ -14,9 +14,7 @@ public class FilaReservas {
     private static final int CAPACIDADE_MAXIMA = 5;
 
     public void reservar(String usuario, TipoUsuario tipo) {
-        if (usuario == null || usuario.isBlank()) {
-            throw new IllegalArgumentException("usuário obrigatório");
-        }
+        exigirUsuarioValido(usuario);
         if (tipo == null) {
             throw new IllegalArgumentException("tipo de usuário obrigatório");
         }
@@ -45,6 +43,12 @@ public class FilaReservas {
         return pos;
     }
 
+    private void exigirUsuarioValido(String usuario) {
+        if (usuario == null || usuario.isBlank()) {
+            throw new IllegalArgumentException("usuário obrigatório");
+        }
+    }
+
     private boolean jaEstaNaFila(String usuario) {
         return fila.stream().anyMatch(r -> r.usuario().equals(usuario));
     }
@@ -54,9 +58,7 @@ public class FilaReservas {
     }
 
     public int posicao(String usuario) {
-        if (usuario == null || usuario.isBlank()) {
-            throw new IllegalArgumentException("usuário obrigatório");
-        }
+        exigirUsuarioValido(usuario);
         for (int i = 0; i < fila.size(); i++) {
             if (fila.get(i).usuario().equals(usuario)) {
                 return i + 1;
@@ -66,9 +68,7 @@ public class FilaReservas {
     }
 
     public boolean cancelar(String usuario) {
-        if (usuario == null || usuario.isBlank()) {
-            throw new IllegalArgumentException("usuário obrigatório");
-        }
+        exigirUsuarioValido(usuario);
         return fila.removeIf(r -> r.usuario().equals(usuario));
     }
 
