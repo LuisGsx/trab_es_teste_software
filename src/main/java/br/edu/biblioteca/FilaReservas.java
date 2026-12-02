@@ -48,6 +48,11 @@ public class FilaReservas {
     }
 
     public int posicao(String usuario) {
+        for (int i = 0; i < fila.size(); i++) {
+            if (fila.get(i).usuario().equals(usuario)) {
+                return i + 1;
+            }
+        }
         return 0;
     }
 
