@@ -66,4 +66,15 @@ class FilaReservasTest {
                 () -> fila.reservar("Visitante", TipoUsuario.VISITANTE));
         assertEquals(0, fila.tamanho());
     }
+
+    @Test
+    @DisplayName("R5: usuário não pode estar duas vezes na fila e lança IllegalStateException")
+    void usuarioNaoPodeEstarDuasVezesNaFila() {
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("Ana", TipoUsuario.ALUNO);
+
+        assertThrows(IllegalStateException.class,
+                () -> fila.reservar("Ana", TipoUsuario.ALUNO));
+        assertEquals(1, fila.tamanho());
+    }
 }
