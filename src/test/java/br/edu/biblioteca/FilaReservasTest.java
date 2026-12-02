@@ -153,4 +153,15 @@ class FilaReservasTest {
                 () -> fila.reservar("Ana", null));
         assertEquals(0, fila.tamanho());
     }
+
+    @ParameterizedTest(name = "usuário [{0}] lança IllegalArgumentException")
+    @NullAndEmptySource
+    @ValueSource(strings = {"   "})
+    @DisplayName("R8: posicao com usuário nulo ou em branco lança IllegalArgumentException")
+    void posicaoComUsuarioNuloOuEmBrancoLancaExcecao(String usuario) {
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("Ana", TipoUsuario.ALUNO);
+
+        assertThrows(IllegalArgumentException.class, () -> fila.posicao(usuario));
+    }
 }
